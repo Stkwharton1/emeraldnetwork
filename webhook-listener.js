@@ -2,9 +2,6 @@ const { Client, GatewayIntentBits } = require('discord.js');
 const fs = require('fs');
 
 // 1️⃣ Replace these with your own values
-const DISCORD_TOKEN = 'MTQyOTQ3MDgzMjExMDg2NjQ0Mg.GSZ-82.1bRJ5_MqAkvhGcGs67SPiCzNV64XSlUP3GUhCk';       // Discord bot token
-const CHANNEL_ID = '1426726651269746718';      // WebhookLogger channel ID
-
 const client = new Client({ 
     intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent]
 });
@@ -43,3 +40,4 @@ client.on('messageCreate', message => {
 });
 
 client.login(DISCORD_TOKEN);
+
