@@ -1,0 +1,203 @@
+/* === Base Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0d1117;
+  color: #e6edf3;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* === Sidebar === */
+.sidebar {
+  width: 260px;
+  background-color: #161b22;
+  border-right: 1px solid #30363d;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.sidebar-header .logo {
+  height: 40px;
+  width: 40px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.sidebar-header h2 {
+  font-size: 1.2rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* === Navigation === */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nav-link {
+  color: #c9d1d9;
+  text-decoration: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.nav-link:hover {
+  background-color: #21262d;
+  color: #58a6ff;
+}
+
+.nav-link.external {
+  margin-top: 1rem;
+  border-top: 1px solid #30363d;
+  padding-top: 1rem;
+  color: #8b949e;
+}
+
+/* === Main Content === */
+.content {
+  margin-left: 260px;
+  padding: 2rem;
+  overflow-y: auto;
+  width: calc(100% - 260px);
+}
+
+.content h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  border-bottom: 2px solid #30363d;
+  padding-bottom: 0.5rem;
+}
+
+.content h3 {
+  margin-top: 1rem;
+  color: #58a6ff;
+}
+
+.content p, .content li, .content pre {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: #c9d1d9;
+}
+
+pre {
+  background-color: #161b22;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+/* === Footer === */
+footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: #8b949e;
+  font-size: 0.85rem;
+}
+
+/* === Scrollbar === */
+body {
+  overflow-y: scroll; /* always reserve space for scrollbar */
+}
+
+/* === Responsive === */
+@media (max-width: 800px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  .content {
+    margin-left: 200px;
+    width: calc(100% - 200px);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    justify-content: space-between;
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .content {
+    margin: 0;
+    width: 100%;
+  }
+}
+
+/* === Player Lookup Section === */
+.player-lookup {
+  background-color: #161b22;
+  color: #e6edf3;
+  text-align: center;
+  padding: 40px 20px;
+  margin: 50px auto;
+  border-radius: 12px;
+  max-width: 500px;
+  box-shadow: 0 0 15px #000;
+}
+
+.player-lookup input {
+  padding: 10px;
+  width: 70%;
+  border-radius: 6px;
+  border: none;
+  margin-right: 5px;
+}
+
+.player-lookup button {
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: none;
+  background-color: #58a6ff;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.player-lookup button:hover {
+  background-color: #3390ff;
+}
+
+#player-info {
+  margin-top: 20px;
+  font-size: 1.1em;
+}

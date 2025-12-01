@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light Vanilla</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #0d0d0d;
+        color: #fff;
+    }
+
+    /* Header */
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        background: linear-gradient(90deg, #ffffff, #bfbfbf);
+        padding: 40px 20px;
+        font-size: 3em;
+        font-weight: bold;
+        letter-spacing: 2px;
+        color: #111;
+        text-shadow: 2px 2px 6px #000;
+    }
+
+    header img {
+        height: 80px;
+    }
+
+    /* Navigation Tabs */
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        background-color: #111;
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    nav button {
+        background: #1a1a1a;
+        border: none;
+        padding: 10px 20px;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+    nav button.active, nav button:hover {
+        background: #d3d3d3;
+        color: #111;
+    }
+
+    /* Hero Section */
+    .hero {
+        text-align: center;
+        padding: 50px 20px;
+        background: url('banner.png') no-repeat center/cover;
+        color: #fff;
+        text-shadow: 2px 2px 6px #000;
+    }
+
+    .hero h1 { font-size: 3em; margin-bottom: 10px; }
+    .hero p { font-size: 1.2em; }
+
+    /* Store Container */
+    .store-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        padding: 50px 20px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    /* Product Cards */
+    .product-card {
+        background-color: #1a1a1a;
+        border-radius: 12px;
+        overflow: hidden;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 0 10px #000;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0 25px #888888;
+    }
+
+    .product-card img {
+        width: 120px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: 2px solid #888888;
+    }
+
+    .product-card h2 { margin: 10px 0; color: #888888; }
+    .product-card p { margin: 5px 0 15px 0; }
+    .product-card button {
+        background-color: #888888;
+        border: none;
+        padding: 12px 25px;
+        color: #111;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: all 0.3s;
+    }
+    .product-card button:hover { background-color: #d3d3d3; transform: scale(1.05); }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 30px 20px;
+        background-color: #111;
+        color: #888;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px){
+        header { font-size: 2em; flex-direction: column; }
+        header img { height: 60px; }
+        .hero h1 { font-size: 2em; }
+        nav { gap: 10px; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <img src="fullname.png" alt="Light Vanilla Logo">
+</header>
+
+<nav>
+    <button class="tab" onclick="showCategory('ranks')">Ranks</button>
+    <button class="tab" onclick="showCategory('punishments')">Punishments</button>
+    <button class="tab" onclick="showCategory('keys')">Crate Keys</button>
+</nav>
+
+<div class="hero">
+    <h1>Welcome to LightVanilla!</h1>
+    <p>Purchase ranks, punishments, keys, and exclusive items today!</p>
+</div>
+
+<div id="store" class="store-container">
+    <!-- Ranks -->
+    <div class="product-card category ranks">
+        <img src="logo.png" alt="VIP Rank">
+        <h2>Light Rank</h2>
+        <p>Special in-game perks and access.</p>
+        <p>Price: $2</p>
+        <button onclick="alert('Redirect to PayPal!')">Buy Now</button>
+    </div>
+
+    <div class="product-card category ranks">
+        <img src="logo.png" alt="MVP Rank">
+        <h2>Light+ Rank</h2>
+        <p>Extra perks and exclusive commands.</p>
+        <p>Price: $2.50</p>
+        <button onclick="alert('Redirect to PayPal!')">Buy Now</button>
+    </div>
+
+    <!-- Punishments -->
+    <div class="product-card category punishments" style="display:none;">
+        <img src="ban.png" alt="Unban">
+        <h2>Unban</h2>
+        <p>Remove a ban from your account.</p>
+        <p>Price: $7.05</p>
+        <button onclick="alert('Redirect to PayPal!')">Buy Now</button>
+    </div>
+
+    <div class="product-card category punishments" style="display:none;">
+        <img src="ban.png" alt="Unmute">
+        <h2>Unmute</h2>
+        <p>Remove a mute from your account.</p>
+        <p>Price: $2.05</p>
+        <button onclick="alert('Redirect to PayPal!')">Buy Now</button>
+    </div>
+
+    <!-- Crate Keys -->
+    <div class="product-card category keys" style="display:none;">
+        <img src="light.png" alt="Crate Key">
+        <h2>Light Key</h2>
+        <p>Open a crate for random rewards!</p>
+        <p>Price: $2</p>
+        <button onclick="alert('Redirect to PayPal!')">Buy Now</button>
+    </div>
+
+    <div class="product-card category keys" style="display:none;">
+        <img src="novice.png" alt="Crate Key">
+        <h2>Novice Key</h2>
+        <p>Open a crate for random rewards!</p>
+        <p>Price: $1.50</p>
+        <button onclick="alert('Redirect to PayPal!')">Buy Now</button>
+    </div>
+
+<footer>
+    &copy; 2025 Light Vanilla. All rights reserved.
+</footer>
+
+<script>
+    function showCategory(category){
+        const allCards = document.querySelectorAll('.product-card');
+        allCards.forEach(card => {
+            if(card.classList.contains(category)){
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        const tabs = document.querySelectorAll('nav .tab');
+        tabs.forEach(tab => tab.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>

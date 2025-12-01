@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emerald Network — Player Lookup & Leaderboards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Emerald Network</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="https://discord.gg/958EBeKeQf" target="_blank" rel="noopener noreferrer">Discord</a></li>
+      </ul>
+    </nav>
+    <button class="join-btn" onclick="copyIP()">Play Now</button>
+  </header>
+
+  <!-- Leaderboards Section -->
+  <section class="leaderboards">
+    <h2>Leaderboard</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Username</th>
+          <th>Rank</th>
+          <th>Kills</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboard-body">
+        <!-- Filled dynamically by script.js -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Player Lookup Section -->
+  <section class="player-lookup">
+    <h2>Player Lookup</h2>
+    <input type="text" id="player-search" placeholder="Enter player username">
+    <button id="player-lookup-btn">Search</button>
+    <div id="player-info"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 Emerald Network. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

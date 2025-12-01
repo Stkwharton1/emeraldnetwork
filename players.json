@@ -1,0 +1,25 @@
+{
+  "players": [
+    {
+      "name": "KingWharton",
+      "rank": "Owner",
+      "kills": 342,
+      "deaths": 10,
+      "playtime": "12h 45m"
+    },
+    {
+      "name": "NoobSlayer",
+      "rank": "Member",
+      "kills": 87,
+      "deaths": 34,
+      "playtime": "3h 22m"
+    },
+    {
+      "name": "CrystalPvPer",
+      "rank": "Champion",
+      "kills": 501,
+      "deaths": 45,
+      "playtime": "28h 59m"
+    }
+  ]
+}

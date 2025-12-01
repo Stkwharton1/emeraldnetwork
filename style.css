@@ -1,0 +1,393 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #fff;
+  scroll-behavior: smooth;
+}
+
+/* === Navbar === */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(0, 0, 0, 0.7);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: limegreen; /* changed from cyan */
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links li {
+  margin-left: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: limegreen; /* changed from cyan hover */
+}
+
+/* === Buttons (all lime green) === */
+.join-btn,
+.player-lookup button,
+.hero-content button,
+.store-btn,
+.discord-btn,
+.player-lookup-section button,
+.server-hero button {
+  background: limegreen;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  color: black; /* text readable on lime green */
+}
+
+.join-btn:hover,
+.player-lookup button:hover,
+.hero-content button:hover,
+.store-btn:hover,
+.discord-btn:hover,
+.player-lookup-section button:hover,
+.server-hero button:hover {
+  background: #32cd32; /* darker lime on hover */
+}
+
+/* === Player Lookup in Navbar === */
+.player-lookup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-left: 25px;
+}
+
+.player-lookup input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  padding: 5px;
+  font-size: 0.9rem;
+  width: 150px;
+}
+
+.player-lookup input::placeholder {
+  color: #aaa;
+}
+
+/* === Hero Section === */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: url('banner.png') center/cover no-repeat;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+}
+
+.hero-content h1 span {
+  color: limegreen; /* changed from cyan */
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+/* === Features === */
+.features {
+  padding: 100px 60px;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 30px;
+  width: 280px;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* === Store + Discord === */
+.store,
+.discord {
+  text-align: center;
+  padding: 100px 60px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #050505;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* === Leaderboards === */
+.leaderboards {
+  background-color: #161b22;
+  padding: 40px 20px;
+  margin: 50px auto;
+  border-radius: 12px;
+  max-width: 800px;
+  box-shadow: 0 0 15px #000;
+}
+
+.leaderboards h2 {
+  text-align: center;
+  color: limegreen; /* changed from cyan */
+  margin-bottom: 20px;
+}
+
+.leaderboards table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.leaderboards th,
+.leaderboards td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #30363d;
+  color: #c9d1d9;
+}
+
+.leaderboards th {
+  background-color: #21262d;
+  color: limegreen; /* changed from cyan */
+}
+
+.leaderboards tr:hover {
+  background-color: #0f161f;
+}
+
+/* === Player Lookup (Page Section) === */
+.player-lookup-section {
+  background-color: #161b22;
+  color: #e6edf3;
+  text-align: center;
+  padding: 40px 20px;
+  margin: 50px auto;
+  border-radius: 12px;
+  max-width: 500px;
+  box-shadow: 0 0 15px #000;
+}
+
+.player-lookup-section input {
+  padding: 10px;
+  width: 70%;
+  border-radius: 6px;
+  border: none;
+  margin-right: 5px;
+}
+
+#player-info {
+  margin-top: 20px;
+  font-size: 1.1em;
+}
+
+/* === Responsive === */
+@media (max-width: 800px) {
+  .player-lookup {
+    display: none; /* Hide navbar search on small screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .leaderboards,
+  .player-lookup-section {
+    padding: 30px 15px;
+  }
+
+  .player-lookup-section input {
+    width: 60%;
+    margin-bottom: 10px;
+  }
+}
+
+/* === Server Page === */
+.server-hero {
+  position: relative;
+  background: linear-gradient(135deg, #4c1d95, #7e22ce); /* you can replace with lime gradient if needed */
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+  overflow: hidden;
+}
+
+.server-hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.server-hero .hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.server-hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.server-hero h1 span {
+  color: limegreen; /* changed from purple */
+}
+
+.server-hero p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+/* Server hero button */
+.server-hero button {
+  background: limegreen;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.server-hero button:hover {
+  background: #32cd32;
+  transform: translateY(-2px);
+}
+
+/* === Server Details Section === */
+.server-details {
+  background: #f9f9fb;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.server-details h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: limegreen; /* changed from purple */
+  font-weight: 700;
+}
+
+.server-info-box {
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  display: inline-block;
+  padding: 30px 50px;
+  text-align: left;
+  max-width: 500px;
+  transition: transform 0.2s ease;
+}
+
+.server-info-box:hover {
+  transform: scale(1.02);
+}
+
+.server-info-box p {
+  margin: 12px 0;
+  font-size: 1.1rem;
+}
+
+.server-info-box strong {
+  color: limegreen; /* changed from purple */
+}
+
+/* === Footer (Server Page) === */
+footer {
+  background: #1e1b4b;
+  color: #d4d4d8;
+  text-align: center;
+  padding: 25px;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* === Responsive (Server Page) === */
+@media (max-width: 600px) {
+  .server-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .server-info-box {
+    padding: 20px;
+    width: 90%;
+  }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emerald Network — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Emerald Network</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="https://discord.gg/958EBeKeQf" target="_blank" rel="noopener noreferrer">Discord</a></li>
+      </ul>
+    </nav>
+    <button onclick="location.href='server.html'">Join Now</button>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Welcome to <span>Emerald Network</span></h1>
+      <p>Experience the ultimate Minecraft adventure</p>
+      <button onclick="location.href='server.html'">Join Now</button>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <h2>Why Play Here?</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Crystal PvP</h3>
+        <p>Fast-paced combat optimized for your skill.</p>
+      </div>
+      <div class="card">
+        <h3>Hardcore SMP</h3>
+        <p>Survival at its finest. Only the best survive.</p>
+      </div>
+      <div class="card">
+        <h3>Active Community</h3>
+        <p>Join hundreds of players every day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="store" class="store">
+    <h2>Support the Server</h2>
+    <p>Get exclusive ranks, kits, and perks!</p>
+    <a href="store.html" class="store-btn">Visit Store</a>
+  </section>
+
+  <!-- === LEADERBOARD SECTION === -->
+  <section id="leaderboard" class="leaderboards">
+    <h2>Top Players</h2>
+    <table id="leaderboard-table">
+      <thead>
+        <tr>
+          <th>Top</th>
+          <th>Player</th>
+          <th>Kills</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="3">Loading leaderboard...</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <!-- === END LEADERBOARD === -->
+
+  <section id="discord" class="discord">
+    <h2>Join Our Discord</h2>
+    <p>Chat, trade, and hang out with the community.</p>
+    <a href="https://discord.gg/958EBeKeQf" class="discord-btn">Join Discord</a>
+  </section>
+
+  <!-- Server Status Section -->
+  <section id="server-status-section" class="store">
+    <h2>Server Status</h2>
+    <p id="server-status">Checking server...</p>
+    <p id="online-players"></p>
+    <p>IP: emeraldnetwork.soon</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Emerald Network. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+  const API_URL = "https://api.jsonbin.io/v3/b/YOUR_BIN_ID/latest";
+  const API_KEY = "YOUR_SECRET_KEY";
+
+  async function loadLeaderboard() {
+    try {
+      const response = await fetch(API_URL, {
+        headers: { "X-Master-Key": API_KEY }
+      });
+      const data = await response.json();
+      const leaderboard = data.record.leaderboard;
+      const tbody = document.querySelector("#leaderboard-table tbody");
+
+      tbody.innerHTML = "";
+      leaderboard.forEach((p, i) => {
+        const row = `
+          <tr>
+            <td>#${i + 1}</td>
+            <td>${p.name}</td>
+            <td>${p.kills}</td>
+          </tr>`;
+        tbody.insertAdjacentHTML("beforeend", row);
+      });
+    } catch (err) {
+      console.error("Failed to load leaderboard:", err);
+      const tbody = document.querySelector("#leaderboard-table tbody");
+      tbody.innerHTML = "<tr><td colspan='3'>Error loading leaderboard.</td></tr>";
+    }
+  }
+
+  loadLeaderboard();
+  setInterval(loadLeaderboard, 30000);
+  </script>
+</body>
+</html>
